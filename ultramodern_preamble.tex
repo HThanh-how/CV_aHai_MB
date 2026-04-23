@@ -1,0 +1,126 @@
+% ultramodern_preamble.tex
+\usepackage[
+    ignoreheadfoot,
+    top=1.2 cm,
+    bottom=1.2 cm,
+    left=1.2 cm,
+    right=1.2 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+
+% Colors - "Cyber-Tech" Palette
+\definecolor{mainBlack}{RGB}{25, 25, 25}
+\definecolor{cyberBlue}{RGB}{0, 163, 255}
+\definecolor{softGray}{RGB}{245, 245, 245}
+\definecolor{accentGray}{RGB}{150, 150, 150}
+
+% Typography
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage[default]{sourcesanspro} % High-end tech font
+\fi
+
+% Settings
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{1cm}
+
+% Section styling - "Super Modern" (Left block + Title)
+\titleformat{\section}
+    {\needspace{4\baselineskip}\bfseries\Large\color{mainBlack}}
+    {}{0pt}{}
+    [\vspace{-8pt}{\color{cyberBlue}\rule{30pt}{3pt}}]
+
+\titlespacing{\section}{0pt}{0.8 cm}{0.4 cm}
+
+% Environments
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.15 cm,
+        parsep=0.1 cm,
+        partopsep=0pt,
+        itemsep=4pt,
+        leftmargin=20pt,
+        label={\color{cyberBlue}\footnotesize\faTerminal}
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2cm}{0cm}
+}{
+    \end{adjustwidth}
+}
+
+% Timeline-style twocolentry
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{0.75\textwidth, \fill}
+    \begin{paracol}{2}
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[cyberBlue!30, line width=1pt] (-0.3, 0.2) -- (-0.3, -1.0); % Subtle timeline trace
+        \fill[cyberBlue] (-0.3, 0.2) circle (2pt);
+    \end{tikzpicture}
+}{
+    \switchcolumn \raggedleft \color{accentGray}\footnotesize \textbf{#2}
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.1 cm,
+        parsep=0.1 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt,
+        label={\color{accentGray}\tiny\faCircle}
+    ]
+}{
+    \end{itemize}
+}
+
+% Header Style
+\newenvironment{header}{
+    \begin{tcolorbox}[
+        colback=mainBlack,
+        arc=0pt,
+        outer arc=0pt,
+        boxrule=0pt,
+        top=1.5cm,
+        bottom=1cm,
+        left=1cm,
+        right=1cm,
+        enlarge left by=-1.2cm-1pt,
+        enlarge right by=-1.2cm-1pt,
+        width=\paperwidth
+    ]
+}{
+    \end{tcolorbox}
+    \vspace{0.5cm}
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\color{cyberBlue}\underline{#2}}}

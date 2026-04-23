@@ -23,18 +23,22 @@ jobs:
       - name: Compile Resume (XeLaTeX)
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: "main.tex main_vi.tex"
+          root_file: "main.tex main_vi.tex modern_main.tex modern_main_vi.tex ultramodern_main.tex ultramodern_main_vi.tex"
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
           pre_compile: |
             tlmgr option repository https://mirrors.rit.edu/CTAN/systems/texlive/tlnet
             tlmgr update --self
-            tlmgr install fontawesome5 fontspec lm babel-english
+            tlmgr install fontawesome5 fontspec lm babel-english roboto sourcesanspro tcolorbox environ trimspaces paracol titlesec tabularx enumitem geometry xcolor amsmath calc bookmark lastpage changepage ifthen needspace iftex pgf
 
       - name: Rename Resume PDF
         run: |
-          cp main.pdf Dam_Phi_Hai_Resume.pdf
-          cp main_vi.pdf Dam_Phi_Hai_Resume_VI.pdf
+          cp main.pdf Dam_Phi_Hai_Resume_Classic.pdf
+          cp main_vi.pdf Dam_Phi_Hai_Resume_Classic_VI.pdf
+          cp modern_main.pdf Dam_Phi_Hai_Resume_Modern.pdf
+          cp modern_main_vi.pdf Dam_Phi_Hai_Resume_Modern_VI.pdf
+          cp ultramodern_main.pdf Dam_Phi_Hai_Resume_UltraModern.pdf
+          cp ultramodern_main_vi.pdf Dam_Phi_Hai_Resume_UltraModern_VI.pdf
 
       - name: Compile Cover Letter (XeLaTeX)
         uses: xu-cheng/latex-action@v3
@@ -60,10 +64,10 @@ jobs:
         with:
           name: resume-and-cover-letter
           path: |
-            Dam_Phi_Hai_Resume.pdf
-            Dam_Phi_Hai_Resume_VI.pdf
-            Dam_Phi_Hai_Cover_Letter.pdf
-            Dam_Phi_Hai_Cover_Letter_VI.pdf
+            Dam_Phi_Hai_Resume_Classic*.pdf
+            Dam_Phi_Hai_Resume_Modern*.pdf
+            Dam_Phi_Hai_Resume_UltraModern*.pdf
+            Dam_Phi_Hai_Cover_Letter*.pdf
 
       - name: Upload logs (always)
         if: always()
@@ -149,7 +153,11 @@ jobs:
           name: Automated Build ${{ github.run_number }}
           body_path: release_notes.md
           files: |
-            dist/Dam_Phi_Hai_Resume.pdf
-            dist/Dam_Phi_Hai_Resume_VI.pdf
+            dist/Dam_Phi_Hai_Resume_Classic.pdf
+            dist/Dam_Phi_Hai_Resume_Classic_VI.pdf
+            dist/Dam_Phi_Hai_Resume_Modern.pdf
+            dist/Dam_Phi_Hai_Resume_Modern_VI.pdf
+            dist/Dam_Phi_Hai_Resume_UltraModern.pdf
+            dist/Dam_Phi_Hai_Resume_UltraModern_VI.pdf
             dist/Dam_Phi_Hai_Cover_Letter.pdf
             dist/Dam_Phi_Hai_Cover_Letter_VI.pdf

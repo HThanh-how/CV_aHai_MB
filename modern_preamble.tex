@@ -1,0 +1,116 @@
+% modern_preamble.tex
+\usepackage[
+    ignoreheadfoot,
+    top=1.5 cm,
+    bottom=1.5 cm,
+    left=1.5 cm,
+    right=1.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage{tikz}
+
+% Colors
+\definecolor{primaryColor}{RGB}{0, 51, 102} % Modern Navy
+\definecolor{accentColor}{RGB}{100, 100, 100} % Slate Gray
+\definecolor{lineColor}{RGB}{200, 200, 200}
+
+% Metadata
+\usepackage[
+    pdftitle={PHAM HUY THANH's Modern CV},
+    pdfauthor={PHAM HUY THANH},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+
+% Typography (Modern look)
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage[sfdefault]{roboto} % Use Roboto Sans-Serif
+\fi
+
+% Settings
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.5cm}
+
+% Section styling - Modern & Premium
+\titleformat{\section}
+    {\needspace{4\baselineskip}\bfseries\large\color{primaryColor}\uppercase}
+    {}{0pt}{}
+    [\vspace{2pt}{\color{primaryColor}\titlerule[1.5pt]}]
+
+\titlespacing{\section}{0pt}{0.5 cm}{0.3 cm}
+
+% Environments - Compatability with content_vi.tex
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.1 cm,
+        parsep=0.1 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=15pt,
+        label={\color{primaryColor}\small\faAngleRight}
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0cm}{0cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \color{accentColor}\small \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+% Header Environment
+\newenvironment{header}{
+    \centering
+    \begin{minipage}{1.0\textwidth}
+}{
+    \end{minipage}
+    \vspace{0.5cm}
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\color{primaryColor}#2 \raisebox{.15ex}{\footnotesize \faExternalLink*}}}
