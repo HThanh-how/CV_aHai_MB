@@ -1,0 +1,31 @@
+\newcommand{\AND}{\unskip
+    \cleaders\copy\ANDbox\hskip\wd\ANDbox
+    \ignorespaces
+}
+\newsavebox\ANDbox
+\sbox\ANDbox{}
+
+% \placelastupdatedtext
+% UPDATED HEADER CONTENT (Restored to mostly contact info)
+\begin{header}
+\begin{minipage}[c]{0.75\textwidth}
+    \textbf{\fontsize{24 pt}{24 pt}\selectfont DAM PHI HAI}
+    \vspace{0.3cm} % Original vspace after name
+
+    \normalsize
+    % Contact info on one line as per original template structure
+    \mbox{{\color{black}\footnotesize\faPhone*}\hspace*{0.13cm}+84-783329478}%
+    \kern 0.25cm \AND \kern 0.25cm
+    \mbox{{\color{black}\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}\hrefWithoutArrow{mailto:dphai21362@gmail.com}{dphai21362@gmail.com}}%
+    \kern 0.25cm \AND \kern 0.25cm
+    \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Phu Nhuan, Ho Chi Minh City}%
+\end{minipage}%
+\begin{minipage}[c]{0.2\textwidth}
+    \raggedleft
+    % Đặt ảnh thẻ có tên "avatar.jpg" vào cùng thư mục với main.tex
+    \includegraphics[width=3cm,height=4cm,keepaspectratio]{avatar.jpg}
+\end{minipage}
+\end{header}
+
+\vspace{0.3 cm}
+
