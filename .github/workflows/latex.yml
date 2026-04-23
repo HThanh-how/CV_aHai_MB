@@ -39,7 +39,7 @@ jobs:
       - name: Compile Cover Letter (XeLaTeX)
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: "cover_letter.tex cover_letter_vi.tex"
+          root_file: "cover_letter_main.tex cover_letter_main_vi.tex"
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
           pre_compile: |
@@ -49,8 +49,8 @@ jobs:
 
       - name: Rename Cover Letter PDF
         run: |
-          cp cover_letter.pdf Dam_Phi_Hai_Cover_Letter.pdf
-          cp cover_letter_vi.pdf Dam_Phi_Hai_Cover_Letter_VI.pdf
+          cp cover_letter_main.pdf Dam_Phi_Hai_Cover_Letter.pdf
+          cp cover_letter_main_vi.pdf Dam_Phi_Hai_Cover_Letter_VI.pdf
 
       - name: List outputs
         run: ls -la *.pdf
@@ -75,10 +75,10 @@ jobs:
             main.aux
             main_vi.log
             main_vi.aux
-            cover_letter.log
-            cover_letter.aux
-            cover_letter_vi.log
-            cover_letter_vi.aux
+            cover_letter_main.log
+            cover_letter_main.aux
+            cover_letter_main_vi.log
+            cover_letter_main_vi.aux
 
   release:
     if: github.event_name == 'push'
