@@ -26,10 +26,6 @@ jobs:
           root_file: "main.tex main_vi.tex modern_main.tex modern_main_vi.tex ultramodern_main.tex ultramodern_main_vi.tex"
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
-          pre_compile: |
-            tlmgr option repository https://mirrors.rit.edu/CTAN/systems/texlive/tlnet
-            tlmgr update --self
-            tlmgr install fontawesome5 fontspec lm babel-english roboto sourcesanspro tcolorbox environ trimspaces paracol titlesec tabularx enumitem geometry xcolor amsmath calc bookmark lastpage changepage ifthen needspace iftex pgf
 
       - name: Rename Resume PDF
         run: |
@@ -46,10 +42,6 @@ jobs:
           root_file: "cover_letter_main.tex cover_letter_main_vi.tex"
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
-          pre_compile: |
-            tlmgr option repository https://mirrors.rit.edu/CTAN/systems/texlive/tlnet
-            tlmgr update --self
-            tlmgr install fontawesome5 fontspec lm babel-english
 
       - name: Rename Cover Letter PDF
         run: |
